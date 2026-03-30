@@ -1,0 +1,22 @@
+# Optional OCR engines (heavy). Install into the repo root .venv.
+#
+# Windows tips:
+# - PaddleOCR needs `paddlepaddle`.
+# - EasyOCR depends on PyTorch; on Windows you may prefer installing torch CPU wheels first.
+
+# NOTE:
+# - PaddleOCR 3.x uses a PaddleX-based pipeline that has been unstable on
+#   Windows in some setups. Pin to 2.x for now.
+# - PaddleOCR 2.x pins OpenCV 4.6 which requires NumPy < 2.
+# - `pdf2docx` (a PaddleOCR dependency) pulls `opencv-python-headless`; pin it
+#   to a NumPy-1-compatible build to avoid resolver conflicts.
+
+paddlepaddle>=2.6
+numpy<2
+opencv-python-headless<=4.6.0.66
+paddleocr>=2.7,<3
+
+easyocr>=1.7
+
+# OCRmyPDF (PDF-level OCR -> adds selectable text layer)
+ocrmypdf>=16
